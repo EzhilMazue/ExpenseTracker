@@ -1,0 +1,234 @@
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard{
+    margin-left:260px;
+    padding:25px;
+    min-height:100vh;
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.top h2{
+    margin:0;
+    font-size:30px;
+    font-weight:700;
+    color:#2c3e50;
+}
+
+.top p{
+    color:#6c757d;
+    margin-top:5px;
+}
+
+.top .btn{
+    border-radius:8px;
+    padding:10px 22px;
+    font-weight:600;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.summary-card{
+    border:none;
+    border-radius:15px;
+    background:#fff;
+    padding:22px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.summary-card:hover{
+    transform:translateY(-5px);
+}
+
+.summary-card .icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    color:#fff;
+}
+
+.balance .icon{
+    background:#4CAF50;
+}
+
+.income .icon{
+    background:#2196F3;
+}
+
+.expense .icon{
+    background:#FF5252;
+}
+
+.transaction-card .icon{
+    background:#FF9800;
+}
+
+.summary-card h6{
+    margin:0;
+    color:#6c757d;
+    font-size:14px;
+}
+
+.summary-card h3{
+    margin-top:8px;
+    font-size:28px;
+    font-weight:700;
+}
+
+/* ==========================================
+   CHARTS
+========================================== */
+
+.chart-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.chart-card .card-header{
+    background:#fff;
+    border-bottom:1px solid #eee;
+    font-weight:600;
+    font-size:17px;
+    padding:16px 20px;
+}
+
+.chart-card .card-header i{
+    color:#3f51b5;
+    margin-right:8px;
+}
+
+.chart-card .card-body{
+    height:360px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chart-card canvas{
+    max-width:100%;
+    max-height:320px;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.table-card .card-header{
+    background:#fff;
+    border-bottom:1px solid #eee;
+    padding:18px;
+    font-weight:600;
+    font-size:17px;
+}
+
+.table{
+    margin:0;
+}
+
+.table thead{
+    background:#f8f9fa;
+}
+
+.table thead th{
+    border:none;
+    padding:15px;
+    font-weight:600;
+    color:#555;
+}
+
+.table tbody td{
+    padding:15px;
+    vertical-align:middle;
+}
+
+.table tbody tr:hover{
+    background:#f9fbfd;
+}
+
+.table tbody td:last-child{
+    font-weight:700;
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge{
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+.cards{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.dashboard{
+    margin-left:0;
+    padding:15px;
+}
+
+.top{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+.chart-card .card-body{
+    height:300px;
+}
+
+}

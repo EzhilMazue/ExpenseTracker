@@ -1,0 +1,587 @@
+* {
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 30px;
+
+  background: linear-gradient(120deg, #dbeafe, #ccfbf1, #eff6ff);
+
+  background-size: 300% 300%;
+
+  animation: bgAnimation 8s infinite alternate;
+}
+
+@keyframes bgAnimation {
+  0% {
+    background-position: left;
+  }
+
+  100% {
+    background-position: right;
+  }
+}
+
+/* =====================
+ FLOATING MONEY
+===================== */
+
+.money {
+  position: absolute;
+
+  z-index: 1;
+
+  font-size: 45px;
+
+  opacity: 0.35;
+
+  animation: moneyMove 8s infinite ease-in-out;
+}
+
+.money1 {
+  top: 15%;
+
+  left: 10%;
+}
+
+.money2 {
+  top: 20%;
+
+  right: 12%;
+
+  animation-delay: 2s;
+}
+
+.money3 {
+  bottom: 20%;
+
+  left: 15%;
+
+  animation-delay: 4s;
+}
+
+.money4 {
+  top: 60%;
+
+  right: 20%;
+
+  animation-delay: 1s;
+}
+
+.money5 {
+  bottom: 12%;
+
+  right: 35%;
+
+  animation-delay: 3s;
+}
+
+.money6 {
+  top: 40%;
+
+  left: 25%;
+
+  animation-delay: 5s;
+}
+
+@keyframes moneyMove {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-80px) rotate(25deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Background circles */
+
+.circle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  opacity: 0.2;
+
+  animation: circleMove 7s infinite;
+}
+
+.circle1 {
+  width: 350px;
+
+  height: 350px;
+
+  background: #2563eb;
+
+  top: -120px;
+
+  left: -120px;
+}
+
+.circle2 {
+  width: 300px;
+
+  height: 300px;
+
+  background: #14b8a6;
+
+  right: -100px;
+
+  bottom: -100px;
+
+  animation-delay: 3s;
+}
+
+@keyframes circleMove {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(50px);
+  }
+}
+
+/* =====================
+ LOGIN CARD
+===================== */
+
+.login-card {
+  width: 100%;
+
+  max-width: 420px;
+
+  background: white;
+
+  border-radius: 25px;
+
+  padding: 38px;
+
+  position: relative;
+
+  z-index: 10;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
+
+  animation: cardShow 1s ease;
+}
+
+@keyframes cardShow {
+  from {
+    opacity: 0;
+
+    transform: translateY(80px) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 6px;
+
+  background: linear-gradient(90deg, #2563eb, #14b8a6, #2563eb);
+
+  background-size: 200%;
+
+  animation: lineMove 3s infinite;
+
+  border-radius: 25px 25px 0 0;
+}
+
+@keyframes lineMove {
+  from {
+    background-position: 0;
+  }
+
+  to {
+    background-position: 200%;
+  }
+}
+/* =====================
+ LOGO
+===================== */
+
+.logo-circle {
+  width: 75px;
+
+  height: 75px;
+
+  margin: auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  border-radius: 22px;
+
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+
+  color: white;
+
+  font-size: 32px;
+
+  animation: logoFloat 3s infinite;
+
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+}
+
+@keyframes logoFloat {
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+h2 {
+  text-align: center;
+
+  margin-top: 20px;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  color: #1e293b;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  margin-bottom: 28px;
+}
+
+/* =====================
+ FORM INPUT DESIGN
+===================== */
+
+.mb-4 {
+  margin-bottom: 22px !important;
+}
+
+label {
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color: #334155;
+
+  margin-bottom: 8px;
+
+  display: block;
+}
+
+.input-group {
+  height: 48px;
+
+  border: 1.8px solid #dbe4f0;
+
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  overflow: hidden;
+
+  transition: 0.35s ease;
+}
+
+.input-group:hover {
+  border-color: #93c5fd;
+}
+
+.input-group:focus-within {
+  transform: translateY(-3px);
+
+  border-color: #2563eb;
+
+  background: white;
+
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.18);
+}
+
+.input-group-text {
+  width: 45px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(135deg, #eff6ff, #ccfbf1);
+
+  border: none;
+
+  color: #2563eb;
+
+  font-size: 17px;
+}
+
+.form-control {
+  height: 48px !important;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  font-size: 14px;
+
+  padding-left: 10px;
+
+  color: #1e293b;
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+
+  font-size: 14px;
+}
+
+.form-control:focus {
+  outline: none !important;
+
+  box-shadow: none !important;
+}
+
+/* =====================
+ BUTTON
+===================== */
+
+.login-btn {
+  height: 52px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  transition: 0.4s;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+.login-btn:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.35);
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+/* =====================
+ DIVIDER
+===================== */
+
+.divider {
+  display: flex;
+
+  align-items: center;
+
+  margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+
+  height: 1px;
+
+  background: #e2e8f0;
+
+  flex: 1;
+}
+
+.divider span {
+  margin: 0 15px;
+
+  color: #94a3b8;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* =====================
+ SIGNUP SECTION
+===================== */
+
+.signup-section {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 14px;
+
+  color: #64748b;
+}
+
+.signup-link {
+  color: #2563eb;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.signup-link:hover {
+  color: #14b8a6;
+
+  text-decoration: underline;
+}
+
+/* =====================
+ EXTRA INPUT POLISH
+===================== */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1e293b;
+
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* =====================
+ CARD HOVER EFFECT
+===================== */
+
+.login-card {
+  transition: 0.4s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.22);
+}
+
+/* =====================
+ RESPONSIVE
+===================== */
+
+@media (max-width: 576px) {
+  .login-page {
+    padding: 20px;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+
+    max-width: 360px;
+  }
+
+  .logo-circle {
+    width: 65px;
+
+    height: 65px;
+
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .money {
+    font-size: 35px;
+  }
+
+  .input-group {
+    height: 46px;
+  }
+
+  .form-control {
+    height: 46px !important;
+  }
+
+  .login-btn {
+    height: 50px;
+  }
+}
+
+/* =====================
+ SMALL DEVICES
+===================== */
+
+@media (max-height: 650px) {
+  .login-card {
+    padding: 25px;
+  }
+
+  .logo-circle {
+    width: 60px;
+
+    height: 60px;
+  }
+
+  h2 {
+    margin-top: 15px;
+
+    font-size: 24px;
+  }
+
+  .subtitle {
+    margin-bottom: 20px;
+  }
+
+  .mb-4 {
+    margin-bottom: 16px !important;
+  }
+}

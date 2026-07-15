@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <div class="card shadow-lg income-card">
+    <div class="card-header">
+      <h3>
+        <i class="bi bi-cash-stack"></i>
+
+        Add Income
+      </h3>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="incomeForm" (ngSubmit)="save()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Income Source</label>
+
+            <input class="form-control" formControlName="source" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Amount</label>
+
+            <input type="number" class="form-control" formControlName="amount" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Date</label>
+
+            <input type="date" class="form-control" formControlName="incomeDate" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Description</label>
+
+            <input class="form-control" formControlName="description" />
+          </div>
+        </div>
+
+        <div class="text-end">
+          <button class="btn btn-success" [disabled]="incomeForm.invalid">Save Income</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

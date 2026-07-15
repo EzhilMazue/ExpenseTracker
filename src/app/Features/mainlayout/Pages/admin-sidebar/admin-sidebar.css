@@ -1,0 +1,207 @@
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(180deg,#2563eb,#0f766e);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    box-shadow:10px 0 35px rgba(0,0,0,.12);
+    z-index:1000;
+}
+
+/* Logo */
+
+.logo{
+    padding:30px 20px 20px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.logo i{
+    font-size:46px;
+    color:#fff;
+}
+
+.logo h3{
+    margin-top:12px;
+    font-size:22px;
+    font-weight:700;
+    color:#fff;
+}
+
+/* Small Dark Button */
+
+.theme-toggle{
+    display:flex;
+    justify-content:center;
+    padding:15px 0;
+}
+
+.theme-toggle button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+    font-size:20px;
+}
+
+.theme-toggle button:hover{
+    background:#fff;
+    color:#2563eb;
+    transform:scale(1.08);
+}
+
+/* Menu */
+
+.menu{
+    list-style:none;
+    margin:0;
+    padding:15px;
+    flex:1;
+    overflow-y:auto;
+}
+
+.menu li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 18px;
+    margin-bottom:12px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:16px;
+    font-weight:500;
+}
+
+.menu li i{
+    font-size:20px;
+    color:#fff;
+}
+
+.menu li:hover{
+    background:rgba(255,255,255,.18);
+    transform:translateX(6px);
+}
+
+.menu li.active{
+    background:#fff;
+    color:#2563eb;
+    font-weight:700;
+}
+
+.menu li.active i{
+    color:#2563eb;
+}
+
+/* Logout */
+
+.logout-section{
+    padding:18px;
+    border-top:1px solid rgba(255,255,255,.15);
+}
+
+.logout-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#ef4444;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.logout-btn i{
+    margin-right:8px;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+    transform:translateY(-2px);
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:220px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+}
+/* ================= DARK MODE SIDEBAR ================= */
+
+body.admin-dark .sidebar .logo h3,
+body.admin-dark .sidebar .logo i,
+body.admin-dark .sidebar .menu li,
+body.admin-dark .sidebar .menu li i,
+body.admin-dark .sidebar .logout-btn {
+    color: #000;
+}
+
+/* Dark mode sidebar background */
+
+body.admin-dark .sidebar{
+    background:#ffffff;
+}
+
+/* Hover */
+
+body.admin-dark .sidebar .menu li:hover{
+    background:#dbeafe;
+    color:#000;
+}
+
+body.admin-dark .sidebar .menu li:hover i{
+    color:#000;
+}
+
+/* Active Menu */
+
+body.admin-dark .sidebar .menu li.active{
+    background:#2563eb;
+    color:#fff;
+}
+
+body.admin-dark .sidebar .menu li.active i{
+    color:#fff;
+}
+
+/* Theme Button */
+
+body.admin-dark .theme-toggle button{
+    background:#e5e7eb;
+    color:#000;
+}
+
+body.admin-dark .theme-toggle button:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Logout Button */
+
+body.admin-dark .logout-btn{
+    background:#ef4444;
+    color:#fff;
+}

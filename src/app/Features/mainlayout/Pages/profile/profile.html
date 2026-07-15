@@ -1,0 +1,208 @@
+<div class="profile-page">
+
+    <div class="profile-container">
+
+        <!-- Header -->
+
+        <div class="profile-top">
+
+            <button class="back-btn" (click)="back()">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+
+            <h3>My Profile</h3>
+
+        </div>
+
+        <!-- Profile Card -->
+
+        <div class="profile-card">
+
+            <div class="profile-left">
+
+                <div class="avatar">
+
+                    {{profile()?.userName?.charAt(0) | uppercase}}
+
+                </div>
+
+                <div class="profile-info">
+
+                    <h4>{{profile()?.userName}}</h4>
+
+                    <p>{{profile()?.email}}</p>
+
+                    <span class="role">
+
+                        <i class="bi bi-patch-check-fill"></i>
+
+                        {{profile()?.role}}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-right">
+
+                <button
+                    *ngIf="!editMode"
+                    class="edit-btn"
+                    (click)="edit()">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Edit Profile
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             VIEW MODE
+        ========================== -->
+
+        <div *ngIf="!editMode" class="details-grid">
+
+            <div class="detail-box">
+
+                <i class="bi bi-person"></i>
+
+                <label>User Name</label>
+
+                <h6>{{profile()?.userName}}</h6>
+
+            </div>
+
+            <div class="detail-box">
+
+                <i class="bi bi-envelope"></i>
+
+                <label>Email</label>
+
+                <h6>{{profile()?.email}}</h6>
+
+            </div>
+
+            <div class="detail-box">
+
+                <i class="bi bi-wallet2"></i>
+
+                <label>Initial Balance</label>
+
+                <h6>₹ {{profile()?.initialBalance}}</h6>
+
+            </div>
+
+            <div class="detail-box">
+
+                <i class="bi bi-calendar-event"></i>
+
+                <label>Created Date</label>
+
+                <h6>{{profile()?.createdDate | date:'dd MMM yyyy'}}</h6>
+
+            </div>
+
+            <div class="detail-box">
+
+                <i class="bi bi-person-badge"></i>
+
+                <label>Role</label>
+
+                <h6>{{profile()?.role}}</h6>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             EDIT MODE
+        ========================== -->
+
+        <div
+            *ngIf="editMode"
+            class="edit-card">
+
+            <h4>
+
+                <i class="bi bi-pencil-square"></i>
+
+                Update Profile
+
+            </h4>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>User Name</label>
+
+                    <input
+                        class="form-control"
+                        [(ngModel)]="editProfile.userName">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Email</label>
+
+                    <input
+                        class="form-control"
+                        [(ngModel)]="editProfile.email">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Initial Balance</label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        [(ngModel)]="editProfile.initialBalance">
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Role</label>
+
+                    <input
+                        class="form-control"
+                        [(ngModel)]="editProfile.role"
+                        readonly>
+
+                </div>
+
+            </div>
+
+            <div class="text-end">
+
+                <button
+                    class="btn btn-success me-2"
+                    (click)="save()">
+
+                    Save
+
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    (click)="cancel()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,109 @@
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-header bg-danger text-white">
+      <h3>
+        <i class="bi bi-wallet-fill"></i>
+
+        Add Expense
+      </h3>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="expenseForm" (ngSubmit)="save()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Category</label>
+
+           <select class="form-select" formControlName="categoryId">
+    <option value="">Select Category</option>
+
+    <option *ngFor="let item of categories"
+            [value]="item.categoryId">
+        {{item.categoryName}}
+    </option>
+</select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Payment Method</label>
+
+           <select class="form-select" formControlName="paymentId">
+    <option value="">Select Payment</option>
+
+    <option *ngFor="let item of payments"
+            [value]="item.paymentId">
+        {{item.methodName}}
+    </option>
+</select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Amount</label>
+
+            <input type="number" class="form-control" formControlName="amount" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Date</label>
+
+            <input type="date" class="form-control" formControlName="expenseDate" />
+          </div>
+
+          <div class="col-12 mb-3">
+            <label>Description</label>
+
+            <textarea rows="3" class="form-control" formControlName="description"></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-danger" [disabled]="expenseForm.invalid">Save Expense</button>
+      </form>
+
+      <hr class="mt-5">
+
+<h3 class="mb-3">
+    Expense History
+</h3>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Date</th>
+
+            <th>Category</th>
+
+            <th>Payment</th>
+
+            <th>Amount</th>
+
+            <th>Description</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr *ngFor="let item of expenses; trackBy: trackByExpense">
+
+            <td>{{item.expenseDate | date:'dd-MM-yyyy'}}</td>
+
+            <td>{{item.categoryName}}</td>
+
+            <td>{{item.paymentMethod}}</td>
+
+            <td>₹ {{item.amount}}</td>
+
+            <td>{{item.description}}</td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+    </div>
+  </div>
+</div>

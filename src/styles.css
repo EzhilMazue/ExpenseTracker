@@ -1,0 +1,243 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'ngx-toastr/toastr';
+
+/* ======================================================
+                    ADMIN DARK MODE
+====================================================== */
+
+body.admin-dark {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* =======================
+      PAGE BACKGROUNDS
+======================= */
+
+body.admin-dark .dashboard-container,
+body.admin-dark .main-content,
+body.admin-dark .category-container,
+body.admin-dark .payment-page,
+body.admin-dark .expense-container,
+body.admin-dark .income-container,
+body.admin-dark .user-container,
+body.admin-dark .adduser-container {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* =======================
+         CARDS
+======================= */
+
+body.admin-dark .card,
+body.admin-dark .summary-card,
+body.admin-dark .dashboard-card,
+body.admin-dark .chart-card {
+  background: #1e293b !important;
+  color: white !important;
+  border: 1px solid #334155 !important;
+}
+
+/* =======================
+      CARD HEADER
+======================= */
+
+body.admin-dark .card-header {
+  background: #1e293b !important;
+  color: white !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+/* =======================
+     DASHBOARD HEADER
+======================= */
+
+body.admin-dark .dashboard-header {
+  background: #1e293b !important;
+}
+
+/* =======================
+      HEADINGS
+======================= */
+
+body.admin-dark h1,
+body.admin-dark h2,
+body.admin-dark h3,
+body.admin-dark h4,
+body.admin-dark h5,
+body.admin-dark h6,
+body.admin-dark p,
+body.admin-dark span,
+body.admin-dark label {
+  color: white !important;
+}
+
+/* =======================
+      PROFILE BOX
+======================= */
+
+body.admin-dark .date-box,
+body.admin-dark .profile-box {
+  background: #334155 !important;
+  color: white !important;
+}
+
+/* =======================
+       SIDEBAR
+======================= */
+
+body.admin-dark .sidebar {
+  background: linear-gradient(180deg, #111827, #0f172a) !important;
+}
+
+/* =======================
+       INPUTS
+======================= */
+
+body.admin-dark .form-control,
+body.admin-dark .form-select {
+  background: #334155 !important;
+  color: white !important;
+  border: 1px solid #475569 !important;
+}
+
+body.admin-dark .form-control::placeholder {
+  color: #cbd5e1 !important;
+}
+
+body.admin-dark .form-control:focus,
+body.admin-dark .form-select:focus {
+  background: #334155 !important;
+  color: white !important;
+  border-color: #2563eb !important;
+  box-shadow: none;
+}
+
+/* =======================
+        TABLE
+======================= */
+
+body.admin-dark table {
+  color: white !important;
+}
+
+body.admin-dark .table {
+  color: white !important;
+}
+
+body.admin-dark .table td {
+  background: #1e293b !important;
+  color: white !important;
+  border-color: #334155 !important;
+}
+
+body.admin-dark .table th {
+  background: #111827 !important;
+  color: white !important;
+  border-color: #334155 !important;
+}
+
+body.admin-dark .table-hover tbody tr:hover {
+  background: #334155 !important;
+}
+
+/* =======================
+        BUTTONS
+======================= */
+
+body.admin-dark .btn-primary {
+  background: #2563eb !important;
+  border: none;
+}
+
+body.admin-dark .btn-danger {
+  background: #dc2626 !important;
+  border: none;
+}
+
+body.admin-dark .btn-secondary {
+  background: #475569 !important;
+  border: none;
+}
+
+body.admin-dark .btn-warning {
+  color: white !important;
+}
+
+/* =======================
+        BADGES
+======================= */
+
+body.admin-dark .bg-success {
+  background: #16a34a !important;
+}
+
+body.admin-dark .bg-danger {
+  background: #dc2626 !important;
+}
+
+body.admin-dark .bg-primary {
+  background: #2563eb !important;
+}
+
+/* =======================
+      PAYMENT PAGE
+======================= */
+
+body.admin-dark .payment-page {
+  background: #0f172a !important;
+}
+
+body.admin-dark .payment-page .card {
+  background: #1e293b !important;
+}
+
+body.admin-dark .payment-page .card-header {
+  background: #1e293b !important;
+}
+
+body.admin-dark .payment-page .card-body {
+  background: #1e293b !important;
+}
+
+/* =======================
+      CATEGORY PAGE
+======================= */
+
+body.admin-dark .category-container {
+  background: #0f172a !important;
+}
+
+/* =======================
+      EXPENSE PAGE
+======================= */
+
+body.admin-dark .expense-container {
+  background: #0f172a !important;
+}
+
+/* =======================
+       INCOME PAGE
+======================= */
+
+body.admin-dark .income-container {
+  background: #0f172a !important;
+}
+
+/* =======================
+      SHADOW
+======================= */
+
+body.admin-dark .shadow {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* =======================
+        HR
+======================= */
+
+body.admin-dark hr {
+  border-color: #334155;
+}

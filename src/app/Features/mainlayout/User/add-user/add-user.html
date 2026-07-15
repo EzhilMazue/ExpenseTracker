@@ -1,0 +1,95 @@
+<div class="page">
+
+  <div class="card">
+
+    <div class="title-section">
+      <div class="icon">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+
+      <h2>Add User</h2>
+      <p>Create a new Expense Tracker account</p>
+    </div>
+
+    <form [formGroup]="UserForm" (ngSubmit)="submit()">
+
+      <div class="row">
+
+        <div class="field">
+          <label>User Name</label>
+          <input
+            type="text"
+            formControlName="UserName"
+            placeholder="Enter username">
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input
+            type="password"
+            formControlName="Password"
+            placeholder="Enter password">
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="field">
+          <label>Email</label>
+          <input
+            type="email"
+            formControlName="Email"
+            placeholder="Enter email">
+        </div>
+
+        <div class="field">
+          <label>Initial Balance</label>
+          <input
+            type="number"
+            formControlName="InitialBalance"
+            placeholder="₹ 0.00">
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="field">
+          <label>Role</label>
+
+          <select formControlName="Role">
+
+            <option value="">Select Role</option>
+
+            <option value="Admin">
+              Admin
+            </option>
+
+            <option value="User">
+              User
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+          <label>Created Date</label>
+          <input
+            type="datetime-local"
+            formControlName="CreatedDate">
+        </div>
+
+      </div>
+
+      <button class="save-btn" type="submit">
+        <i class="bi bi-check-circle-fill"></i>
+        Create User
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

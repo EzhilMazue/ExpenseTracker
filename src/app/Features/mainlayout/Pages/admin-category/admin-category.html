@@ -1,0 +1,347 @@
+<div class="category-container">
+
+  <div class="category-header">
+
+    <h2>
+      <i class="bi bi-tags-fill"></i>
+      Category Management
+    </h2>
+
+    <p>
+      Add, Edit and Manage Expense Categories
+    </p>
+
+  </div>
+
+
+
+  <!-- Add Category Card -->
+
+  <div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+      <h5 class="mb-0">
+
+        <i class="bi bi-plus-circle"></i>
+
+        {{ isEdit() ? 'Edit Category' : 'Add Category' }}
+
+      </h5>
+
+    </div>
+
+
+    <div class="card-body">
+
+
+      <div class="row">
+
+
+        <div class="col-md-4 mb-3">
+
+          <label>
+            Category Name
+          </label>
+
+          <input
+
+          type="text"
+
+          class="form-control"
+
+          [(ngModel)]="category().categoryName"
+
+          placeholder="Enter Category Name">
+
+        </div>
+
+
+
+        <div class="col-md-4 mb-3">
+
+          <label>
+            Type
+          </label>
+
+
+          <select
+
+          class="form-control"
+
+          [(ngModel)]="category().type">
+
+
+            <option value="">
+              Select Type
+            </option>
+
+
+            <option value="Income">
+              Income
+            </option>
+
+
+            <option value="Expense">
+              Expense
+            </option>
+
+
+          </select>
+
+
+        </div>
+
+
+
+
+        <div class="col-md-4 mb-3">
+
+
+          <label>
+            Description
+          </label>
+
+
+          <input
+
+          type="text"
+
+          class="form-control"
+
+          [(ngModel)]="category().categoryDescription"
+
+          placeholder="Description">
+
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <button
+
+      class="btn btn-success me-2"
+
+      (click)="saveCategory()">
+
+
+        <i class="bi bi-save"></i>
+
+        {{isEdit() ? 'Update':'Save'}}
+
+
+      </button>
+
+
+
+      <button
+
+      *ngIf="isEdit()"
+
+      class="btn btn-secondary"
+
+      (click)="clear()">
+
+
+        Cancel
+
+
+      </button>
+
+
+
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- Category Table -->
+
+
+  <div class="card shadow">
+
+
+    <div class="card-header bg-dark text-white">
+
+
+      <h5 class="mb-0">
+
+        <i class="bi bi-list"></i>
+
+        Category List
+
+      </h5>
+
+
+    </div>
+
+
+
+    <div class="card-body p-0">
+
+
+      <table class="table table-hover table-bordered mb-0">
+
+
+        <thead class="table-dark">
+
+
+          <tr>
+
+            <th>
+              ID
+            </th>
+
+
+            <th>
+              Category Name
+            </th>
+
+
+            <th>
+              Type
+            </th>
+
+
+            <th>
+              Description
+            </th>
+
+
+            <th>
+              Action
+            </th>
+
+
+          </tr>
+
+
+        </thead>
+
+
+
+
+        <tbody>
+
+
+          <tr *ngFor="let item of categories()">
+
+
+
+            <td>
+              {{item.categoryId}}
+            </td>
+
+
+
+            <td>
+              {{item.categoryName}}
+            </td>
+
+
+
+            <td>
+
+
+              <span
+
+              class="badge bg-success"
+
+              *ngIf="item.type=='Income'">
+
+                Income
+
+              </span>
+
+
+
+              <span
+
+              class="badge bg-danger"
+
+              *ngIf="item.type=='Expense'">
+
+                Expense
+
+              </span>
+
+
+            </td>
+
+
+
+
+            <td>
+
+              {{item.categoryDescription}}
+
+            </td>
+
+
+
+
+            <td>
+
+
+              <button
+
+              class="btn btn-warning btn-sm me-2"
+
+              (click)="editCategory(item)">
+
+
+                <i class="bi bi-pencil-fill"></i>
+
+                Edit
+
+
+              </button>
+
+
+
+
+              <button
+
+              class="btn btn-danger btn-sm"
+
+              (click)="deleteCategory(item.categoryId)">
+
+
+
+                <i class="bi bi-trash-fill"></i>
+
+                Delete
+
+
+
+              </button>
+
+
+
+            </td>
+
+
+          </tr>
+
+
+
+        </tbody>
+
+
+      </table>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

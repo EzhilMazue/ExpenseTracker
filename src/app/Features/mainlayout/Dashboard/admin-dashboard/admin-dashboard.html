@@ -1,0 +1,251 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <div class="dashboard-header shadow-sm">
+      <div class="left-header">
+        <h2>👋 Hello, {{ adminName() }}</h2>
+        <p>Welcome back! Manage your Expense Tracker.</p>
+      </div>
+
+      <div class="right-header">
+        <div class="date-box">
+          <i class="bi bi-calendar-event"></i>
+          <span>
+            {{ today() | date: 'EEEE, dd MMM yyyy' }}
+          </span>
+        </div>
+
+        <div class="profile-box">
+          <i class="bi bi-person-circle"></i>
+          <span>{{ adminName() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SUMMARY CARDS =================== -->
+
+    <div class="row mt-4 g-4">
+      <!-- Total Users -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card users-card">
+          <div class="icon-box">
+            <i class="bi bi-people-fill"></i>
+          </div>
+
+          <div>
+            <h6>Total Users</h6>
+
+            <h3>
+              {{ dashboard().totalUsers }}
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Transactions -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card transaction-card">
+          <div class="icon-box">
+            <i class="bi bi-receipt-cutoff"></i>
+          </div>
+
+          <div>
+            <h6>Total Transactions</h6>
+
+            <h3>
+              {{ dashboard().totalTransactions }}
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Income -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card income-card">
+          <div class="icon-box">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+
+          <div>
+            <h6>Total Income</h6>
+
+            <h3>₹ {{ dashboard().totalIncome }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Expense -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card expense-card">
+          <div class="icon-box">
+            <i class="bi bi-wallet2"></i>
+          </div>
+
+          <div>
+            <h6>Total Expense</h6>
+
+            <h3>₹ {{ dashboard().totalExpense }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4 g-4">
+      <!-- =================== CHART SECTION =================== -->
+
+      <div class="row mt-4 g-4">
+        <!-- Monthly Income vs Expense Graph -->
+
+        <div class="col-lg-7">
+          <div class="card shadow border-0 rounded-4 chart-card">
+            <div class="card-header bg-white border-0">
+              <h4 class="mb-0">
+                <i class="bi bi-graph-up-arrow text-primary"></i>
+                Monthly Income vs Expense
+              </h4>
+            </div>
+
+            <div class="card-body chart-body">
+              <canvas #dashboardChart> </canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense Category Chart -->
+
+        <div class="col-lg-5">
+          <div class="card shadow border-0 rounded-4 chart-card">
+            <div class="card-header bg-white border-0">
+              <h4 class="mb-0">
+                <i class="bi bi-pie-chart-fill text-danger"></i>
+                Expense Categories
+              </h4>
+            </div>
+
+            <div class="card-body chart-body">
+              <canvas #categoryChart></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= USER TABLE ================= -->
+
+        <div class="card shadow mt-5">
+          <div class="card-header bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">
+                <i class="bi bi-people"></i>
+
+                All Users
+              </h4>
+
+              <input
+                type="text"
+                class="form-control w-25"
+                placeholder="Search User..."
+                [(ngModel)]="searchText"
+                (input)="searchUser()"
+              />
+            </div>
+          </div>
+
+          <div class="card-body p-0">
+            <table class="table table-hover table-bordered align-middle mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>ID</th>
+
+                  <th>User Name</th>
+
+                  <th>Email</th>
+
+                  <th>Role</th>
+
+                  <th>Initial Balance</th>
+
+                  <th>Created Date</th>
+
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let user of paginatedUsers()">
+                  <td>{{ user.id }}</td>
+
+                  <td>{{ user.userName }}</td>
+
+                  <td>{{ user.email }}</td>
+
+                  <td>
+                    <span class="badge bg-success" *ngIf="user.role?.toLowerCase() == 'user'">
+                      User
+                    </span>
+
+                    <span class="badge bg-danger" *ngIf="user.role?.toLowerCase() == 'admin'">
+                      Admin
+                    </span>
+                  </td>
+
+                  <td>₹ {{ user.initialBalance }}</td>
+
+                  <td>{{ user.createdDate | date: 'dd/MM/yyyy' }}</td>
+
+                  <td>
+                    <button class="btn btn-primary btn-sm me-2" (click)="viewUser(user.id)">
+                      <i class="bi bi-eye-fill"></i>
+
+                      View
+                    </button>
+
+                    <button class="btn btn-danger btn-sm" (click)="deleteUser(user.id)">
+                      <i class="bi bi-trash-fill"></i>
+
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Pagination -->
+
+            <div class="pagination-box">
+              <button
+                class="btn btn-secondary"
+                (click)="changePage(currentPage - 1)"
+                [disabled]="currentPage == 1"
+              >
+                Previous
+              </button>
+
+              <button
+                class="btn btn-primary mx-1"
+                *ngFor="let page of [].constructor(totalPages); let i = index"
+                (click)="changePage(i + 1)"
+              >
+                {{ i + 1 }}
+              </button>
+
+              <button
+                class="btn btn-secondary"
+                (click)="changePage(currentPage + 1)"
+                [disabled]="currentPage == totalPages"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,451 @@
+.transaction-page{
+
+    margin-left:260px;
+    padding:35px;
+    min-height:100vh;
+    background:#eef4fb;
+
+}
+
+.card{
+
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.card-header{
+
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+    color:white;
+    padding:18px 25px;
+
+}
+
+.back-btn{
+
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.18);
+    color:white;
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:white;
+    color:#2563eb;
+
+}
+
+.add-btn{
+
+    border:none;
+    background:white;
+    color:#2563eb;
+    font-weight:600;
+    border-radius:12px;
+    padding:10px 22px;
+
+}
+
+.add-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.card-body{
+
+    padding:30px;
+
+}
+
+label{
+
+    font-weight:600;
+    color:#334155;
+    margin-bottom:8px;
+
+}
+
+.form-control,
+.form-select{
+
+    height:50px;
+    border-radius:12px;
+    border:2px solid #e2e8f0;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+textarea.form-control{
+
+    height:120px;
+
+}
+
+.radio-group{
+
+    display:flex;
+    gap:30px;
+    margin-top:10px;
+
+}
+
+.radio-group label{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:500;
+
+}
+
+.save-btn{
+
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:10px 30px;
+
+}
+
+.cancel-btn{
+
+    border-radius:12px;
+    padding:10px 25px;
+
+}
+
+.history-title{
+
+    color:#1e293b;
+    margin-bottom:20px;
+    font-weight:700;
+
+}
+
+.table thead{
+
+    background:#f8fafc;
+
+}
+
+.table th{
+
+    color:#475569;
+    border:none;
+    padding:16px;
+
+}
+
+.table td{
+
+    border:none;
+    padding:16px;
+    vertical-align:middle;
+
+}
+
+.table tbody tr:hover{
+
+    background:#eef6ff;
+
+}
+
+.badge{
+
+    padding:8px 18px;
+    border-radius:20px;
+
+}
+
+@media(max-width:991px){
+
+.transaction-page{
+
+    margin-left:0;
+    padding:20px;
+
+}
+
+.card-header{
+
+    flex-direction:column;
+    gap:20px;
+    align-items:flex-start!important;
+
+}
+
+}
+/* ===========================
+   FILTER SECTION
+=========================== */
+
+.filter-card{
+
+    background:#ffffff;
+
+    border:2px solid #e2e8f0;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+
+}
+
+.filter-card label{
+
+    display:block;
+
+    font-weight:600;
+
+    color:#334155;
+
+    margin-bottom:8px;
+
+}
+
+.filter-card .form-control,
+.filter-card .form-select{
+
+    height:50px;
+
+    border:2px solid #dbe3ef;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.filter-card .form-control:focus,
+.filter-card .form-select:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+.filter-btn{
+
+    height:50px;
+
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.filter-btn:hover{
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(37,99,235,.25);
+
+}
+
+.clear-btn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#e2e8f0;
+
+    color:#475569;
+
+    transition:.3s;
+
+}
+
+.clear-btn:hover{
+
+    background:#cbd5e1;
+
+    transform:translateY(-2px);
+
+}
+
+.clear-btn i{
+
+    font-size:18px;
+
+}
+
+.filter-card .row{
+
+    align-items:end;
+
+}
+
+/* ===========================
+   TABLE IMPROVEMENT
+=========================== */
+
+.table-responsive{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#f8fafc;
+
+}
+
+.table tbody tr{
+
+    transition:.25s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#eef6ff;
+
+}
+
+.history-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#1e293b;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:991px){
+
+    .filter-card{
+
+        padding:18px;
+
+    }
+
+    .filter-btn{
+
+        width:100%;
+
+    }
+
+    .clear-btn{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .transaction-page{
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+    .card-header{
+
+        flex-direction:column;
+
+        align-items:flex-start!important;
+
+        gap:15px;
+
+    }
+
+    .filter-card{
+
+        padding:15px;
+
+    }
+
+    .filter-btn,
+    .clear-btn{
+
+        width:100%;
+
+    }
+
+}
+.pagination-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:25px;
+
+    gap:5px;
+
+}
+
+
+.pagination-box button{
+
+    border-radius:10px;
+
+    padding:8px 16px;
+
+}
+
+
+.pagination-box .active{
+
+    font-weight:700;
+
+}

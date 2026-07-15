@@ -1,0 +1,232 @@
+<div class="login-page">
+
+
+  <!-- Floating Money Animation -->
+
+  <div class="money money1">₹</div>
+
+  <div class="money money2">💰</div>
+
+  <div class="money money3">💵</div>
+
+  <div class="money money4">₹</div>
+
+  <div class="money money5">🪙</div>
+
+  <div class="money money6">💳</div>
+
+
+
+  <!-- Background Shapes -->
+
+  <div class="circle circle1"></div>
+
+  <div class="circle circle2"></div>
+
+
+
+
+  <!-- Login Card -->
+
+  <div class="login-card">
+
+
+
+    <div class="logo-circle">
+
+      <i class="bi bi-wallet2"></i>
+
+    </div>
+
+
+
+    <h2>
+      Expense Tracker
+    </h2>
+
+
+
+    <p class="subtitle">
+
+      Welcome back! Please login to continue.
+
+    </p>
+
+
+
+
+    <form (ngSubmit)="login()">
+
+
+
+      <!-- Email -->
+
+      <div class="mb-4">
+
+
+        <label>
+          Email Address
+        </label>
+
+
+
+        <div class="input-group">
+
+
+          <span class="input-group-text">
+
+            <i class="bi bi-envelope-fill"></i>
+
+          </span>
+
+
+
+          <input
+
+            #refEmail
+
+            type="email"
+
+            class="form-control"
+
+            placeholder="&nbsp;Enter your email"
+
+            [(ngModel)]="logindetails.Email"
+
+            name="Email"
+
+            required>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <!-- Password -->
+
+
+      <div class="mb-4">
+
+
+        <label>
+          Password
+        </label>
+
+
+
+        <div class="input-group">
+
+
+          <span class="input-group-text">
+
+            <i class="bi bi-lock-fill"></i>
+
+          </span>
+
+
+
+
+          <input
+
+            type="password"
+
+            class="form-control"
+
+            placeholder="&nbsp;Enter your password"
+
+            [(ngModel)]="logindetails.Password"
+
+            name="Password"
+
+            required>
+
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <button
+
+        class="login-btn w-100"
+
+        type="submit">
+
+
+        <i class="bi bi-box-arrow-in-right me-2"></i>
+
+        Sign In
+
+
+      </button>
+
+
+
+
+    </form>
+
+
+
+
+
+
+    <div class="divider">
+
+
+      <span>
+        OR
+      </span>
+
+
+    </div>
+
+
+
+
+
+
+    <div class="signup-section">
+
+
+      <span>
+        Don't have an account?
+      </span>
+
+
+
+
+      <a
+
+        class="signup-link"
+
+        (click)="AddUser()">
+
+
+
+        Create Account
+
+
+        <i class="bi bi-arrow-right-short"></i>
+
+
+      </a>
+
+
+    </div>
+
+
+
+  </div>
+
+
+</div>

@@ -1,0 +1,51 @@
+<div class="sidebar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <i class="bi bi-wallet2"></i>
+    <h3>Expense Tracker</h3>
+  </div>
+
+  <!-- Small Dark Mode Button -->
+  <div class="theme-toggle">
+    <button (click)="toggleDarkMode()" title="Dark Mode">
+      <i class="bi" [ngClass]="isDarkMode() ? 'bi-sun-fill' : 'bi-moon-fill'"></i>
+    </button>
+  </div>
+
+  <!-- Menu -->
+  <ul class="menu">
+
+    <li routerLink="/admindashboard" routerLinkActive="active">
+      <i class="bi bi-speedometer2"></i>
+      <span>Dashboard</span>
+    </li>
+
+    <li routerLink="/admincategory" routerLinkActive="active">
+      <i class="bi bi-tags-fill"></i>
+      <span>Categories</span>
+    </li>
+
+    <li routerLink="/adminpayment" routerLinkActive="active">
+      <i class="bi bi-credit-card-fill"></i>
+      <span>Payments</span>
+    </li>
+
+    <li routerLink="/adduser" routerLinkActive="active">
+      <i class="bi bi-person-plus-fill"></i>
+      <span>Add User</span>
+    </li>
+
+  </ul>
+
+  <!-- Logout -->
+  <div class="logout-section">
+
+    <button class="logout-btn" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      Logout
+    </button>
+
+  </div>
+
+</div>

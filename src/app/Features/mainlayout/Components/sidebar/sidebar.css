@@ -1,0 +1,281 @@
+.sidebar{
+
+    width:260px;
+
+    height:100vh;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    background:linear-gradient(180deg,#2563eb,#0f766e);
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    box-shadow:10px 0 35px rgba(0,0,0,.12);
+
+    z-index:1000;
+
+}
+
+
+
+/* =====================
+        LOGO
+===================== */
+
+
+.logo{
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+
+
+.logo i{
+
+    font-size:48px;
+
+    color:white;
+
+}
+
+
+
+.logo h4{
+
+    margin-top:15px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    color:white;
+
+}
+
+
+
+/* =====================
+        MENU
+===================== */
+
+
+.sidebar ul{
+
+    list-style:none;
+
+    padding:25px 15px;
+
+    margin:0;
+
+}
+
+
+
+.sidebar ul li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    margin-bottom:12px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:16px;
+
+    font-weight:500;
+
+}
+
+
+
+.sidebar ul li i{
+
+    font-size:20px;
+
+}
+
+
+
+
+
+/* Hover */
+
+
+.sidebar ul li:hover{
+
+    background:rgba(255,255,255,.18);
+
+    transform:translateX(8px);
+
+}
+
+
+
+
+
+/* Active Menu */
+
+
+.sidebar ul li.active{
+
+    background:white;
+
+    color:#2563eb;
+
+    font-weight:700;
+
+    box-shadow:
+
+    0 8px 20px rgba(255,255,255,.25);
+
+}
+
+
+
+.sidebar ul li.active i{
+
+    color:#2563eb;
+
+}
+
+
+
+
+
+/* =====================
+       LINKS
+===================== */
+
+
+.sidebar a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+
+
+.sidebar a:hover{
+
+    padding-left:8px;
+
+}
+
+
+
+
+
+/* =====================
+       LOGOUT
+===================== */
+
+
+.logout{
+
+    margin-top:auto;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.logout:hover{
+
+    background:rgba(255,255,255,.18);
+
+}
+
+
+
+
+
+/* =====================
+      MAIN CONTENT
+===================== */
+
+
+.main-content{
+
+    margin-left:260px;
+
+}
+
+
+
+
+
+/* =====================
+      RESPONSIVE
+===================== */
+
+
+@media(max-width:992px){
+
+
+.sidebar{
+
+    width:220px;
+
+}
+
+
+.main-content{
+
+    margin-left:220px;
+
+}
+
+
+}
+
+
+
+@media(max-width:768px){
+
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+
+.main-content{
+
+    margin-left:0;
+
+}
+
+
+}

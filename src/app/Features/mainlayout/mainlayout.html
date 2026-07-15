@@ -1,0 +1,7 @@
+<app-sidebar *ngIf="role().toLowerCase() === 'user'"></app-sidebar>
+
+<app-admin-sidebar *ngIf="role().toLowerCase() === 'admin'"></app-admin-sidebar>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>
